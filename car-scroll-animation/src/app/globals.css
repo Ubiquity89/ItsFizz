@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: sans-serif;
+  overflow-x: hidden;
+  background-color: #121212;
+  color: white;
+}
+
+/* Scroll-driven animation system */
+.section {
+  height: 300vh;
+  position: relative;
+  background: #121212;
+}
+
+.track {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #d1d1d1;
+}
+
+.road {
+  width: 100vw;
+  height: 200px;
+  background-color: #1e1e1e;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Green overlay that expands from 0% to 100% */
+.green-overlay {
+  height: 100%;
+  background: #45db7d;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  transition: none; /* Controlled by GSAP */
+}
+
+.car {
+  height: 200px;
+  position: absolute;
+  top: 0%;
+  left: 0;
+  z-index: 10;
+}
+
+/* WELCOME letters - fixed position */
+.welcome-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 0.3rem;
+  z-index: 5;
+  font-size: 8rem;
+  font-weight: bold;
+  color: #111;
+}
+
+.letter {
+  display: inline-block;
+}
+
+/* Stat cards with color transitions */
+.cards-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.stat-card {
+  position: absolute;
+  padding: 30px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+}
+
+.num-box {
+  font-size: 58px;
+  font-weight: 600;
+}
+
+.card-text {
+  font-size: 18px;
+}
+
+/* Card colors */
+.card-yellow {
+  background: #def54f;
+  color: #111;
+}
+
+.card-blue {
+  background: #6ac9ff;
+  color: #111;
+}
+
+.card-dark {
+  background: #333;
+  color: #fff;
+}
+
+.card-orange {
+  background: #fa7328;
+  color: #111;
+}
